@@ -1,4 +1,4 @@
-import { renderToStaticMarkup } from 'react-dom/server'
+import {renderToStaticMarkup, renderToString} from 'react-dom/server'
 import { createElement as h } from 'react'
 import {
     readFileSync,
@@ -18,7 +18,7 @@ const distPath = path.join(__dirname, 'dist');
 
 const shell = readFileSync(path.join(__dirname, 'index.html'), 'utf-8');
 
-const app = renderToStaticMarkup(h(App));
+const app = renderToString(h(App));
 const html = shell.replace('<!--ROOT-->', app);
 
 if (!existsSync(distPath)) {
